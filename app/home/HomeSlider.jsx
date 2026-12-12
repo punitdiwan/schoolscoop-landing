@@ -1,76 +1,96 @@
+"use client"; // Keep this if you are using Next.js App Router; safe to remove in Pages Router
+
 import React, { useState } from "react";
-import Carousel from "../../components/carousel/Carousel";
-import Image from "next/image";
+import Link from "next/link";
 import { ClipLoader } from "react-spinners";
 
 export default function HomeSlider() {
-  // Hardcoded homepage slider (relevant fields only)
-  const hardcodedResponse = {
-    data: [
-      {
-        id: 1,
-        sliderphoto: {
-          title: "Edusparsh Slidder2",
-          data: { full_url: "http://cms.maitretech.com/uploads/zebacms/originals/b61d5398-f138-4de5-83a1-11d6ea76901a.png" }
-        }
-      },
-      {
-        id: 2,
-        sliderphoto: {
-          title: "Edusparsh Slidder1",
-          data: { full_url: "http://cms.maitretech.com/uploads/zebacms/originals/bc5014f1-f9ef-4a26-8fe2-02ffde072366.png" }
-        }
-      }
-    ],
-    public: true
-  };
-
-  const initialImages = (hardcodedResponse.data || []).map((item, index) => ({
-    id: item.id || index,
-    url: item?.sliderphoto?.data?.full_url?.replace("http://", "https://") || "",
-    title: item?.sliderphoto?.title || `Slide ${index + 1}`,
-  }));
-
-  const [images, setImages] = useState(initialImages);
   const [loader, setLoader] = useState(false);
 
-  const slides = images.map((item, idx) => (
-    <div
-      key={item.id}
-      className="relative w-full aspect-[16/9] sm:aspect-[4/3] md:aspect-[16/9] lg:aspect-[6/2] overflow-hidden"
+  // Place your uploaded video inside your Next.js /public/videos/ directory
+  const VIDEO_SRC = "/videos/school-management.mp4";
 
-    >
-      <Image
-        src={item.url}
-        alt={item.title}
-        fill
-        className="object-fill rounded-lg"
-        priority={idx === 0}
-        sizes="100vw"
-      />
-    </div>
-  ));
-
-  const settings = {
-    dots: true,
-    infinite: true,
-    speed: 500,
-    slidesToShow: 1,
-    slidesToScroll: 1,
-    autoplay: true,
-    autoplaySpeed: 2000,
-    arrows: true,
-  };
+  const highlights = [
+    "Automated Fee Reports",
+    "Instant Certificates",
+    "Attendance & Schedules",
+    "Unified Admin & Student Portals",
+  ];
 
   return (
-    <div className="w-full">
+    <section className="relative w-full overflow-hidden bg-slate-950">
       {loader ? (
-        <div className="flex items-center justify-center w-full aspect-[16/9] sm:aspect-[4/3] md:aspect-[16/9]">
-          <ClipLoader size={50} color="#123abc" />
+        <div className="flex items-center justify-center w-full min-h-[540px] md:aspect-video">
+          <ClipLoader size={50} color="#3b82f6" />
         </div>
       ) : (
-        <Carousel items={slides} settings={settings} />
+        <div className="relative w-full min-h-[560px] sm:min-h-[620px] md:min-h-0 md:aspect-video flex items-center">
+          {/* Full-Width, Zero-Crop Background Video */}
+          <video
+            className="absolute inset-0 w-full h-full object-fill md:object-contain z-0"
+            src={VIDEO_SRC}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+          />
+
+          {/* Dark Gradient Overlay for Text Readability */}
+          <div
+            className="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-950/55 to-slate-950/20 z-10"
+            aria-hidden="true"
+          />
+
+          {/* Foreground School Management Content */}
+          <div className="relative z-20 w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-12 md:py-16 text-white">
+            <div className="max-w-2xl space-y-5">
+              {/* Top Pill Badge */}
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide uppercase bg-blue-600/25 text-blue-300 border border-blue-400/30 backdrop-blur-sm">
+                Easy • Smart • Connected
+              </span>
+
+              {/* Main Headline */}
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold tracking-tight leading-tight">
+                Streamline Your School With Ease
+              </h1>
+
+              {/* Subheadline */}
+              <p className="text-base sm:text-lg lg:text-xl text-slate-200 leading-relaxed">
+                All-in-one school management software built for administrators,
+                teachers, students, and parents—simplify attendance, generate
+                instant fee reports, and issue certificates in clicks.
+              </p>
+
+              {/* Call-to-Action Buttons */}
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <Link
+                  href="/demo"
+                  className="px-6 py-3.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm sm:text-base shadow-lg shadow-blue-600/30 transition-all duration-200"
+                >
+                  Book a Free Demo
+                </Link>
+                <Link
+                  href="/features"
+                  className="px-6 py-3.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold text-sm sm:text-base border border-white/25 backdrop-blur-sm transition-all duration-200"
+                >
+                  Explore Features
+                </Link>
+              </div>
+
+              {/* Feature Quick-Tags */}
+              <div className="pt-4 flex flex-wrap gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-300">
+                {highlights.map((feature, index) => (
+                  <div key={index} className="flex items-center gap-2">
+                    <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                    <span>{feature}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
       )}
-    </div>
+    </section>
   );
 }

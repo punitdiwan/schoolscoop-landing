@@ -1,50 +1,60 @@
-import {
-  Card,
-  CardHeader,
-  CardBody,
-  Typography
-} from "@material-tailwind/react";
-import Image from "next/image";
+import React from "react";
 
-/**
- * Card2 Component
- * Displays a horizontal card with an image, value, and description.
- * Optimized with Tailwind and Material Tailwind styles.
- */
 const Card2 = ({ title, value, description, imgsrc }) => {
   return (
-    <Card
-      className="max-w-[50rem] h-[9rem] flex-row 
-                 border border-black shadow-md rounded-lg 
-                 overflow-hidden bg-white"
-    >
-      {/* Left Section: Image */}
-      <CardHeader
-        shadow={false}
-        floated={false}
-        className="m-0 w-2/5 shrink-0 
-                   bg-gradient-to-l from-zinc-100 to-gray-700 
-                   flex items-center justify-center"
-      >
-        <Image
-          width={100}
-          height={100}
-          src={imgsrc}
-          alt="EduSparsh card icon"
-          className="object-contain"
-        />
-      </CardHeader>
+    <div
+      className="
+        group relative flex items-center gap-4
+        min-h-[145px] p-4 rounded-xl overflow-hidden cursor-pointer
 
-      {/* Right Section: Text Content */}
-      <CardBody className="flex flex-col justify-center px-4 py-2">
-        <Typography variant="h4" color="blue-gray" className="mb-1 leading-none">
+        bg-gradient-to-r from-[#edf4ff] to-[#eaf0ff]
+        border border-[#dce7fa]
+
+        transition-colors duration-300 ease-in-out
+
+        hover:from-[#173c70] hover:to-[#2c5aa0]
+        hover:border-[#2c5aa0]
+      "
+    >
+      {/* Icon Box */}
+      <div
+        className="
+          flex items-center justify-center shrink-0
+          w-[85px] h-[105px] rounded-2xl bg-white
+        "
+      >
+        <img
+          src={imgsrc}
+          alt={title}
+          className="w-12 h-12 object-contain"
+        />
+      </div>
+
+      {/* Card Content */}
+      <div className="flex flex-col justify-center min-w-0">
+
+        <h3
+          className="
+            text-[#173c70] text-2xl sm:text-3xl font-bold
+            leading-tight transition-colors duration-300
+            group-hover:text-white
+          "
+        >
           {value}
-        </Typography>
-        <Typography color="gray" className="text-sm font-normal">
+        </h3>
+
+        <p
+          className="
+            text-[#53657f] text-sm sm:text-base mt-1
+            leading-snug transition-colors duration-300
+            group-hover:text-white
+          "
+        >
           {description}
-        </Typography>
-      </CardBody>
-    </Card>
+        </p>
+
+      </div>
+    </div>
   );
 };
 

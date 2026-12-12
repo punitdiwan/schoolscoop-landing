@@ -31,6 +31,7 @@ import Section2one from "../sections/section2card/Section2one";
 import Section2Two from "../sections/section2card/Section2Two";
 import HomeSlider from   "../../app/home/HomeSlider"
 import HomeCards from "../homeCard/HomeCard"
+import Section2Three from "../sections/section2card/Section2Three";
 
 
 const Header = () => {
@@ -108,7 +109,8 @@ const Header = () => {
               {/* <SectionOne /> */}
               <Section2 />
               <Section2Two />
-              <HomeCards></HomeCards>
+              <Section2Three />
+              {/* <HomeCards></HomeCards> */}
               {/* <Section2one /> */}
 
               <SectionThree />

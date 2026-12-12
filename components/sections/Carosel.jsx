@@ -6,16 +6,16 @@ const Carosel = () => {
   // Hardcoded slider data (only relevant fields kept)
   const hardcodedResponse = {
     data: [
-      {
-        id: 6,
-        title: "Whatsapp Image 2025 05 17 At 4.47.14 Pm",
-        slider_img: { data: { full_url: "http://cms.maitretech.com/uploads/zebacms/originals/6704aebe-85a2-4fc1-bbfa-11adbb138f35.jpeg" } }
-      },
-      {
-        id: 7,
-        title: "Whatsapp Image 2025 05 17 At 4.47.52 Pm",
-        slider_img: { data: { full_url: "http://cms.maitretech.com/uploads/zebacms/originals/57c766f7-5305-4aa2-8d7e-0b33ebc5a58c.jpeg" } }
-      },
+      // {
+      //   id: 6,
+      //   title: "Whatsapp Image 2025 05 17 At 4.47.14 Pm",
+      //   slider_img: { data: { full_url: "http://cms.maitretech.com/uploads/zebacms/originals/6704aebe-85a2-4fc1-bbfa-11adbb138f35.jpeg" } }
+      // },
+      // {
+      //   id: 7,
+      //   title: "Whatsapp Image 2025 05 17 At 4.47.52 Pm",
+      //   slider_img: { data: { full_url: "http://cms.maitretech.com/uploads/zebacms/originals/57c766f7-5305-4aa2-8d7e-0b33ebc5a58c.jpeg" } }
+      // },
       {
         id: 8,
         title: "Whatsapp Image 2025 05 17 At 4.49.49 Pm",

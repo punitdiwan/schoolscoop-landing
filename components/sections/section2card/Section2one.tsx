@@ -82,3 +82,4 @@ const Section2one = () => {
 };
 
 export default Section2one;
+
